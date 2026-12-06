@@ -25,6 +25,9 @@
                         @include('blog::admin.categories.partials.edit-fields', ['lang' => $locale])
                     </div>
                 <?php endforeach; ?>
+                <div class="box-body">
+                    @tags('asgardcms/post', $category)
+                </div>
                 <div class="box-footer">
                     <button type="submit" class="btn btn-primary btn-flat">{{ trans('core::core.button.update') }}</button>
                     <button class="btn btn-default btn-flat" name="button" type="reset">{{ trans('core::core.button.reset') }}</button>

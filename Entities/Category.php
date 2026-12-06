@@ -4,14 +4,20 @@ namespace Modules\Blog\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Bocian\Support\Translatable;
+use Modules\Core\Traits\NamespacedEntity;
+use Modules\Tag\Contracts\TaggableInterface;
+use Modules\Tag\Traits\TaggableTrait;
 
-class Category extends Model
+class Category extends Model implements TaggableInterface
 {
-    use Translatable;
+    use Translatable, NamespacedEntity, TaggableTrait;
 
     public $translatedAttributes = ['name', 'slug'];
     protected $fillable = ['name', 'slug'];
     protected $table = 'blog__categories';
+
+    // Categories share the posts' tag namespace: one set of tags can be put on both posts and categories
+    protected static $entityNamespace = 'asgardcms/post';
 
     public function posts()
     {
