@@ -21,4 +21,8 @@ return [
     ],
     'validation' => [
     ],
+    'list resource' => 'Seznam tagů',
+    'create resource' => 'Vytvořit tag',
+    'edit resource' => 'Editovat tag',
+    'destroy resource' => 'Smazat tag',
 ];

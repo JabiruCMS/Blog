@@ -21,4 +21,8 @@ return [
     'navigation' => [
         'back to index' => 'Zpět na seznam kategorií'
     ],
+    'list resource' => 'Seznam kategorií',
+    'create resource' => 'Vytvořit kategorii',
+    'edit resource' => 'Editovat kategorii',
+    'destroy resource' => 'Smazat kategorii',
 ];
