@@ -1,5 +1,8 @@
 # Blog Module
 
+## v13.0.2 (2026-12-30)
+ * [BUG] English labels of the post form that were in Czech
+
 ## v13.0.1 (2026-12-30)
  * [BUG] Czech labels of the category and tag permissions
 
