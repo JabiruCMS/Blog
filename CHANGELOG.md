@@ -1,6 +1,6 @@
 # Blog Module
 
-## v13.0.1 (unreleased)
+## v13.0.1 (2026-12-30)
  * [BUG] Czech labels of the category and tag permissions
 
 ## v13.0 (2026-12-06)
