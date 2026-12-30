@@ -4,7 +4,7 @@ return [
     'title' => [
         'tag' => 'Tagy',
         'create tag' => 'Vytvořit Tag',
-        'edit tag' => 'Editovat Tag',
+        'edit tag' => 'Upravit Tag',
     ],
     'button' => [
         'create tag' => 'Vytvořit Tag',
@@ -23,6 +23,6 @@ return [
     ],
     'list resource' => 'Seznam tagů',
     'create resource' => 'Vytvořit tag',
-    'edit resource' => 'Editovat tag',
+    'edit resource' => 'Upravit tag',
     'destroy resource' => 'Smazat tag',
 ];

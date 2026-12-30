@@ -4,7 +4,7 @@ return [
     'title' => [
         'post' => 'Novinky',
         'create post' => 'Vytvořit novinku',
-        'edit post' => 'Editovat novinku',
+        'edit post' => 'Upravit novinku',
     ],
     'button' => [
         'create post' => 'Vytvořit novinku',
@@ -36,7 +36,7 @@ return [
     'latest posts' => 'Poslední novinky',
     'list resource' => 'Seznam novinek',
     'create resource' => 'Vytvořit novinku',
-    'edit resource' => 'Editovat novinku',
+    'edit resource' => 'Upravit novinku',
     'destroy resource' => 'Smazat novinku',
 
 ];

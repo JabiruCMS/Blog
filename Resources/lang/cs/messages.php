@@ -4,7 +4,7 @@ return [
     /* Post management */
     'post created' => 'Novinka vytvořena.',
     'post not found' => 'Novinka nenalezena.',
-    'post updated' => 'Novinka editována.',
+    'post updated' => 'Novinka upravena.',
     'post deleted' => 'Novinka smazána.',
 
     'title is required' => 'Titulek je povinné pole',
@@ -14,6 +14,6 @@ return [
     /* Category management */
     'category created' => 'Kategorie vytvořena.',
     'category not found' => 'Kategorie nenalezena.',
-    'category updated' => 'Kategorie editována.',
+    'category updated' => 'Kategorie upravena.',
     'category deleted' => 'Kategorie smazána.',
 ];

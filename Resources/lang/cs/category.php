@@ -4,7 +4,7 @@ return [
     'title' => [
         'category' => 'Kategorie',
         'create category' => 'Vytvořit kategorii',
-        'edit category' => 'Editovat kategorii',
+        'edit category' => 'Upravit kategorii',
     ],
     'button' => [
         'create category' => 'Vytvořit kategorii',
@@ -23,6 +23,6 @@ return [
     ],
     'list resource' => 'Seznam kategorií',
     'create resource' => 'Vytvořit kategorii',
-    'edit resource' => 'Editovat kategorii',
+    'edit resource' => 'Upravit kategorii',
     'destroy resource' => 'Smazat kategorii',
 ];
