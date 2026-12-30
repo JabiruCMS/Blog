@@ -1,6 +1,6 @@
 # Blog Module
 
-## v13.0.3 (unreleased)
+## v13.0.3 (2026-12-30)
  * Czech wording: "Upravit" instead of "Editovat"
 
 ## v13.0.2 (2026-12-30)
