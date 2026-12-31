@@ -24,7 +24,7 @@ use Modules\Tag\Traits\TaggableTrait;
  * @property string $slug
  * @property string $content
  * @property Carbon $post_date
- * @property int $order position among the posts of its category; 0 = not set
+ * @property int $order position among the posts of its category; 0 = not placed yet, shown first
  * @property string $meta_title
  * @property string $meta_description
  * @property string $meta_keywords
@@ -78,14 +78,12 @@ class Post extends Model implements TaggableInterface
     }
 
     /**
-     * Posts with an order first, by that order; the others after them, newest first
+     * The order of posts inside a category: those nobody has placed yet come first, newest on top, and the
+     * others follow by their order. So a new post shows at the top until somebody drags it elsewhere.
      */
     public function scopeOrdered(Builder $query): Builder
     {
-        $order = $query->getQuery()->getGrammar()->wrap($this->qualifyColumn('order'));
-
         return $query
-            ->orderByRaw("CASE WHEN {$order} = 0 THEN 1 ELSE 0 END")
             ->orderBy($this->qualifyColumn('order'))
             ->orderBy($this->qualifyColumn('post_date'), 'DESC')
             ->orderBy($this->qualifyColumn('id'), 'DESC');

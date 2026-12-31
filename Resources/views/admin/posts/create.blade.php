@@ -71,6 +71,7 @@
                 </div>
                 <div class='form-group{{ $errors->has("order") ? ' has-error' : '' }}'>
                     {!! Form::label("order", trans('blog::post.form.order')) !!}
+                    <a href="{{ route('admin.blog.post.order') }}" title="{{ trans('blog::post.form.order hint') }}" aria-label="{{ trans('blog::post.form.order hint') }}"><i class="fa fa-question-circle"></i></a>
                     {!! Form::number("order", old("order", null), ['class' => 'form-control', 'min' => 0, 'placeholder' => trans('blog::post.form.order placeholder')]) !!}
                     {!! $errors->first("order", '<span class="help-block">:message</span>') !!}
                 </div>

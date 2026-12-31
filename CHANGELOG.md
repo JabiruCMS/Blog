@@ -1,7 +1,7 @@
 # Blog Module
 
 ## v13.1 (unreleased)
- * [FEATURE] posts have an order within their category; a category lists them by it, then by date
+ * [FEATURE] posts have an order within their category. Drag&drop support for ordering.
  * [FEATURE] categories have a description
  * [FEATURE] posts have an image for social networks (media zone `social`)
  * [FEATURE] a post can be copied: a draft with its texts, tags, media and content blocks

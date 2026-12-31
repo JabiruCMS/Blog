@@ -2,10 +2,13 @@
 
 namespace Modules\Blog\Http\Controllers\Admin;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Modules\Blog\Entities\Post;
 use Modules\Blog\Entities\Status;
 use Modules\Blog\Http\Requests\CreatePostRequest;
+use Modules\Blog\Http\Requests\SavePostOrderRequest;
 use Modules\Blog\Http\Requests\UpdatePostRequest;
 use Modules\Blog\Repositories\CategoryRepository;
 use Modules\Blog\Repositories\PostRepository;
@@ -35,6 +38,37 @@ class PostController extends AdminBaseController
         $posts = $this->post->all();
 
         return view('blog::admin.posts.index', compact('posts'));
+    }
+
+    /**
+     * The page where posts are put in order by dragging: a list for each category and one for posts without
+     */
+    public function order()
+    {
+        $posts = $this->post->allGroupedByCategory();
+        $lists = $this->category->all()->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)
+            ->map(fn ($category) => ['id' => $category->id, 'name' => $category->name, 'posts' => $posts->get($category->id, collect())])
+            ->push(['id' => null, 'name' => trans('blog::post.order.without category'), 'posts' => $posts->get(0, collect())])
+            ->values();
+
+        return view('blog::admin.posts.order', compact('lists'));
+    }
+
+    public function saveOrder(SavePostOrderRequest $request): JsonResponse
+    {
+        foreach ($request->validated('lists') as $list) {
+            $this->post->saveOrder($list['category'] ? (int) $list['category'] : null, $list['posts']);
+        }
+
+        return response()->json(['message' => trans('blog::messages.order saved')]);
+    }
+
+    public function resetOrder(Request $request): RedirectResponse
+    {
+        $this->post->resetOrder((int) $request->input('category') ?: null);
+
+        return redirect()->route('admin.blog.post.order')
+            ->withSuccess(trans('blog::messages.order reset'));
     }
 
     /**

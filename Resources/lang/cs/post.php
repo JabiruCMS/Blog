@@ -5,6 +5,7 @@ return [
         'post' => 'Novinky',
         'create post' => 'Vytvořit novinku',
         'edit post' => 'Upravit novinku',
+        'order' => 'Pořadí novinek',
     ],
     'button' => [
         'create post' => 'Vytvořit novinku',
@@ -30,12 +31,19 @@ return [
         'og_description' => 'OpenGraph popis',
         'post date' => 'Datum publikování',
         'order' => 'Pořadí v kategorii',
-        'order placeholder' => 'podle data',
+        'order placeholder' => 'nové novinky první',
         'social image' => 'Obrázek pro sociální sítě',
         'preview post' => 'Prohlédnout novinku',
+        'order hint' => 'Pořadí lze měnit i přetažením, na stránce Pořadí novinek.',
     ],
     'navigation' => [
         'back to index' => 'Zpět na seznam novinek'
+    ],
+    'order' => [
+        'intro' => 'Přetáhněte novinku na její místo v kategorii, nebo do jiné kategorie. Nová novinka zůstává nahoře, dokud ji nezařadíte.',
+        'without category' => 'Bez kategorie',
+        'back to date order' => 'Zpět na řazení podle data',
+        'back to date order hint' => 'Zrušit pořadí těchto novinek: opět od nejnovější',
     ],
     'copy title' => ':title (kopie)',
     'latest posts' => 'Poslední novinky',

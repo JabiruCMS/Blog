@@ -6,9 +6,12 @@ updated AsgardCMS Blog module, with support for new Laravel, more data for posts
 
 Besides its texts in each language, a post has:
 
-* **Order in category** (`order`). Posts with an order come first in their category, by that order; the others
-  follow by date, newest first. `PostRepository::allTranslatedInByCategory($lang, $categoryId)` returns them that way,
-  and `Post::ordered()` is the query scope behind it. Empty or 0 means "not set".
+* **Order in category** (`order`). Editors set it by dragging on the page "Order of posts" (Blog in the menu),
+  which has a list for each category and one for posts without a category; dragging a post into another list moves
+  it to that category. The number is also a field in the post form. A post nobody has placed yet (0) comes first in
+  its category, newest on top; the placed ones follow in their order.
+  `PostRepository::allTranslatedInByCategory($lang, $categoryId)` returns them that way, `Post::ordered()` is the query
+  scope behind it, and "Back to date order" on that page forgets the places of one category.
 * **Media zones**: `thumbnail`, `gallery` and `social` (the image for social networks, beside `og_title` and
   `og_description`). In a theme: `$post->filesByZone('social')->first()`.
 * **Tags** from the Tag module.

@@ -32,7 +32,7 @@ class OrderDescriptionCopyTest extends TestCase
         $this->locale = app()->getLocale();
     }
 
-    public function test_posts_of_a_category_come_in_their_order_and_the_others_by_date(): void
+    public function test_in_a_category_unplaced_posts_come_first_by_date_and_the_others_in_their_order(): void
     {
         $category = $this->makeCategory('ordered');
         $this->makePost('newest without order', $category, ['post_date' => '2026-03-01']);
@@ -42,7 +42,7 @@ class OrderDescriptionCopyTest extends TestCase
 
         $titles = $this->posts->allTranslatedInByCategory($this->locale, $category->id)->pluck('title')->all();
 
-        $this->assertSame(['first', 'second', 'newest without order', 'older without order'], $titles);
+        $this->assertSame(['newest without order', 'older without order', 'first', 'second'], $titles);
     }
 
     public function test_without_a_category_posts_stay_ordered_by_date(): void
@@ -55,6 +55,46 @@ class OrderDescriptionCopyTest extends TestCase
             ->intersect([$older->id, $newer->id])->values()->all();
 
         $this->assertSame([$newer->id, $older->id], $ids);
+    }
+
+    public function test_dragging_gives_every_post_of_the_list_a_place_and_moves_a_post_between_categories(): void
+    {
+        $from = $this->makeCategory('drag-from');
+        $to = $this->makeCategory('drag-to');
+        $a = $this->makePost('a', $to, ['post_date' => '2026-01-01']);
+        $b = $this->makePost('b', $to, ['post_date' => '2026-01-02']);
+        $moved = $this->makePost('moved', $from, ['post_date' => '2026-01-03']);
+        $updatedAt = $moved->fresh()->updated_at;
+
+        $this->posts->saveOrder($to->id, [$a->id, $moved->id, $b->id]);
+
+        $this->assertSame(['a', 'moved', 'b'], $this->posts->allTranslatedInByCategory($this->locale, $to->id)->pluck('title')->all());
+        $this->assertSame($to->id, $moved->fresh()->category_id);
+        $this->assertEquals($updatedAt, $moved->fresh()->updated_at, 'A new place in the list is not an edit of the post');
+        $this->assertSame([], $this->posts->allTranslatedInByCategory($this->locale, $from->id)->all());
+
+        // a post made afterwards has no place yet and shows on top
+        $this->makePost('new', $to, ['post_date' => '2025-01-01']);
+        $this->assertSame(['new', 'a', 'moved', 'b'], $this->posts->allTranslatedInByCategory($this->locale, $to->id)->pluck('title')->all());
+
+        // out of any category
+        $this->posts->saveOrder(null, [$moved->id]);
+        $this->assertNull($moved->fresh()->category_id);
+        $this->assertTrue($this->posts->allGroupedByCategory()->get(0)->contains('id', $moved->id));
+    }
+
+    public function test_back_to_date_order_forgets_the_places_of_one_category_only(): void
+    {
+        $category = $this->makeCategory('reset');
+        $other = $this->makeCategory('reset-other');
+        $old = $this->makePost('old', $category, ['post_date' => '2026-01-01', 'order' => 1]);
+        $new = $this->makePost('new', $category, ['post_date' => '2026-02-01', 'order' => 2]);
+        $kept = $this->makePost('kept', $other, ['order' => 4]);
+
+        $this->posts->resetOrder($category->id);
+
+        $this->assertSame(['new', 'old'], $this->posts->allTranslatedInByCategory($this->locale, $category->id)->pluck('title')->all());
+        $this->assertSame([0, 0, 4], [$old->fresh()->order, $new->fresh()->order, $kept->fresh()->order]);
     }
 
     public function test_category_keeps_its_description(): void

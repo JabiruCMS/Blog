@@ -5,6 +5,9 @@ return [
     'post created' => 'Novinka vytvořena.',
     'post not found' => 'Novinka nenalezena.',
     'post updated' => 'Novinka upravena.',
+    'order saved' => 'Pořadí uloženo.',
+    'order not saved' => 'Pořadí se nepodařilo uložit. Načtěte stránku znovu a zkuste to ještě jednou.',
+    'order reset' => 'Novinky této kategorie jsou opět řazeny podle data.',
     'post copied' => 'Toto je kopie novinky, uložená jako návrh.',
     'post deleted' => 'Novinka smazána.',
 

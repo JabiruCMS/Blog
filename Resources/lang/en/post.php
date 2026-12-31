@@ -5,6 +5,7 @@ return [
         'post' => 'Posts',
         'create post' => 'Create post',
         'edit post' => 'Edit post',
+        'order' => 'Order of posts',
     ],
     'button' => [
         'create post' => 'Create post',
@@ -30,12 +31,19 @@ return [
         'og_description' => 'OpenGraph description',
         'post date' => 'Publication date',
         'order' => 'Order in category',
-        'order placeholder' => 'by date',
+        'order placeholder' => 'new posts first',
         'social image' => 'Image for social networks',
         'preview post' => 'Preview post',
+        'order hint' => 'Posts can also be put in order by dragging, on the page Order of posts.',
     ],
     'navigation' => [
         'back to index' => 'Back to posts index',
+    ],
+    'order' => [
+        'intro' => 'Drag a post to its place in the category, or into another category to move it there. A new post stays on top until you place it.',
+        'without category' => 'Without category',
+        'back to date order' => 'Back to date order',
+        'back to date order hint' => 'Forget the order of these posts: newest first again',
     ],
     'copy title' => ':title (copy)',
     'latest posts' => 'Latest posts',

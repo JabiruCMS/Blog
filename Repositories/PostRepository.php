@@ -134,11 +134,55 @@ class PostRepository extends EloquentBaseRepository
             ->with('tags')
             ->with('tags.translations')
             ->whereStatus(Status::PUBLISHED)
-            // inside a category the posts' own order comes first; without one it is the date, as everywhere else
+            // inside a category: posts nobody placed yet (newest on top), then the others in their order
             ->when($categoryId, fn (Builder $query) => $query->ordered())
             ->orderBy('post_date', 'DESC')
             ->orderBy('id', 'DESC')
             ->get();
+    }
+
+    /**
+     * Every post, whatever its status, grouped by category id (0 = without category) and in the order a
+     * category shows them: for the page where posts are ordered by dragging
+     *
+     * @return Collection<int, \Illuminate\Database\Eloquent\Collection<int, Post>>
+     */
+    public function allGroupedByCategory(): Collection
+    {
+        return $this->model->with('translations')->ordered()->get()
+            ->groupBy(fn (Post $post) => (int) $post->category_id);
+    }
+
+    /**
+     * Put the posts of a category into the given order, first to last. A post that came from another
+     * category moves to this one; null is "without category".
+     *
+     * @param int[] $postIds
+     */
+    public function saveOrder(?int $categoryId, array $postIds): void
+    {
+        \DB::transaction(function () use ($categoryId, $postIds) {
+            foreach (array_values($postIds) as $position => $postId) {
+                // not through the model: a new place in the list is not an edit, the post keeps its update time
+                $this->model->newQuery()->whereKey($postId)->toBase()
+                    ->update(['category_id' => $categoryId, 'order' => $position + 1]);
+            }
+        });
+    }
+
+    /**
+     * Forget the order of a category's posts: they are listed by date again
+     */
+    public function resetOrder(?int $categoryId): void
+    {
+        $this->model->newQuery()
+            ->when(
+                $categoryId,
+                fn (Builder $query) => $query->where('category_id', $categoryId),
+                fn (Builder $query) => $query->where(fn (Builder $query) => $query->whereNull('category_id')->orWhere('category_id', 0)),
+            )
+            ->toBase()
+            ->update(['order' => 0]);
     }
 
     /**

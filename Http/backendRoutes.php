@@ -16,6 +16,21 @@ $router->group(['prefix' => '/blog'], function (Router $router) {
         'uses' => 'PostController@index',
         'middleware' => 'can:blog.posts.index',
     ]);
+    $router->get('order', [
+        'as' => 'admin.blog.post.order',
+        'uses' => 'PostController@order',
+        'middleware' => 'can:blog.posts.index',
+    ]);
+    $router->post('order', [
+        'as' => 'admin.blog.post.order.save',
+        'uses' => 'PostController@saveOrder',
+        'middleware' => 'can:blog.posts.edit',
+    ]);
+    $router->post('order/reset', [
+        'as' => 'admin.blog.post.order.reset',
+        'uses' => 'PostController@resetOrder',
+        'middleware' => 'can:blog.posts.edit',
+    ]);
     $router->get('posts/create', [
         'as' => 'admin.blog.post.create',
         'uses' => 'PostController@create',

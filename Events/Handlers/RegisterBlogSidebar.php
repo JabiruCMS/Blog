@@ -29,9 +29,17 @@ class RegisterBlogSidebar extends AbstractAdminSidebar
                         $this->auth->hasAccess('blog.posts.index')
                     );
                 });
+                $item->item(trans('blog::post.title.order'), function (Item $item) {
+                    $item->icon('fa fa-sort');
+                    $item->weight(1);
+                    $item->route('admin.blog.post.order');
+                    $item->authorize(
+                        $this->auth->hasAccess('blog.posts.index')
+                    );
+                });
                 $item->item(trans('blog::category.title.category'), function (Item $item) {
                     $item->icon('fa fa-file-text');
-                    $item->weight(1);
+                    $item->weight(2);
                     $item->route('admin.blog.category.index');
                     $item->append('admin.blog.category.create');
                     $item->authorize(
