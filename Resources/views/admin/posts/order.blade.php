@@ -41,9 +41,12 @@
                                 <ol class="dd-list">
                                     @foreach ($list['posts'] as $post)
                                         <li class="dd-item" data-id="{{ $post->id }}">
-                                            <a class="btn btn-sm btn-default btn-flat post-order-edit" href="{{ route('admin.blog.post.edit', [$post->id]) }}" title="{{ trans('blog::post.title.edit post') }}">
-                                                <i class="fa fa-pencil"></i>
-                                            </a>
+                                            {{-- the markup the other draggable lists use, so the admin theme styles this one with them --}}
+                                            <div class="btn-group" role="group" aria-label="Action buttons" style="display: inline">
+                                                <a class="btn btn-sm btn-info" style="float:left; margin-right: 15px;" href="{{ route('admin.blog.post.edit', [$post->id]) }}" title="{{ trans('blog::post.title.edit post') }}">
+                                                    <i class="fa fa-pencil"></i>
+                                                </a>
+                                            </div>
                                             <div class="dd-handle">
                                                 {{ $post->title ?: optional($post->translations->first())->title }}
                                                 <small class="text-muted">{{ $post->post_date?->format('Y-m-d') }}</small>
@@ -68,13 +71,6 @@
 
 @push('css-stack')
     <link href="{!! Module::asset('menu:css/nestable.css') !!}" rel="stylesheet" type="text/css" />
-    <style>
-        .post-order .dd { max-width: none; }
-        .post-order .dd-item { display: flex; align-items: flex-start; gap: 6px; }
-        .post-order .dd-item > .dd-handle { flex: 1 1 auto; min-width: 0; height: auto; cursor: move; }
-        .post-order .dd-item > .post-order-edit { flex: none; margin-top: 5px; }
-        .post-order .dd-empty { min-height: 60px; }
-    </style>
 @endpush
 
 @push('js-stack')
