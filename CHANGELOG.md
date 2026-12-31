@@ -1,6 +1,6 @@
 # Blog Module
 
-## v13.1 (unreleased)
+## v13.1 (2026-12-30)
  * [FEATURE] posts have an order within their category. Drag&drop support for ordering.
  * [FEATURE] categories have a description
  * [FEATURE] posts have an image for social networks (media zone `social`)
