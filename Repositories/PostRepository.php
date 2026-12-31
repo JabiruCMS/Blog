@@ -134,6 +134,8 @@ class PostRepository extends EloquentBaseRepository
             ->with('tags')
             ->with('tags.translations')
             ->whereStatus(Status::PUBLISHED)
+            // inside a category the posts' own order comes first; without one it is the date, as everywhere else
+            ->when($categoryId, fn (Builder $query) => $query->ordered())
             ->orderBy('post_date', 'DESC')
             ->orderBy('id', 'DESC')
             ->get();

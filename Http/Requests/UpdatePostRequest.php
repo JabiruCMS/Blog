@@ -8,7 +8,9 @@ class UpdatePostRequest extends BaseFormRequest
 {
     public function rules()
     {
-        return [];
+        return [
+            'order' => 'nullable|integer|min:0',
+        ];
     }
 
     public function translationRules()

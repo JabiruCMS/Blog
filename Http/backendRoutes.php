@@ -31,6 +31,11 @@ $router->group(['prefix' => '/blog'], function (Router $router) {
         'uses' => 'PostController@edit',
         'middleware' => 'can:blog.posts.edit',
     ]);
+    $router->post('posts/{post}/copy', [
+        'as' => 'admin.blog.post.copy',
+        'uses' => 'PostController@copy',
+        'middleware' => 'can:blog.posts.create',
+    ]);
     $router->put('posts/{post}', [
         'as' => 'admin.blog.post.update',
         'uses' => 'PostController@update',

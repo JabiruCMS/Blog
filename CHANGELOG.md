@@ -1,5 +1,12 @@
 # Blog Module
 
+## v13.1 (unreleased)
+ * [FEATURE] posts have an order within their category; a category lists them by it, then by date
+ * [FEATURE] categories have a description
+ * [FEATURE] posts have an image for social networks (media zone `social`)
+ * [FEATURE] a post can be copied: a draft with its texts, tags, media and content blocks
+ * [FEATURE] `blog:convert-tags` copies the tags of the older asgardcms/blog-module into the Tag module; the readme has the steps for switching a site
+
 ## v13.0.3 (2026-12-30)
  * Czech wording: "Upravit" instead of "Editovat"
 

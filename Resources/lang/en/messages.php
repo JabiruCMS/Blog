@@ -5,6 +5,7 @@ return [
     'post created' => 'Post successfully created.',
     'post not found' => 'Post not found.',
     'post updated' => 'Post successfully updated.',
+    'post copied' => 'This is a copy of the post, saved as a draft.',
     'post deleted' => 'Post successfully deleted.',
 
     'title is required' => 'Title is required',

@@ -80,7 +80,14 @@
                     {!! $errors->first("post_date", '<span class="help-block">:message</span>') !!}
                 </div>
 
+                <div class='form-group{{ $errors->has("order") ? ' has-error' : '' }}'>
+                    {!! Form::label("order", trans('blog::post.form.order')) !!}
+                    {!! Form::number("order", old("order", $post->order ?: null), ['class' => 'form-control', 'min' => 0, 'placeholder' => trans('blog::post.form.order placeholder')]) !!}
+                    {!! $errors->first("order", '<span class="help-block">:message</span>') !!}
+                </div>
+
                 @mediaSingle('thumbnail', $post)
+                @mediaSingle('social', $post, null, trans('blog::post.form.social image'))
 
                 @if (function_exists('Modules\Website\blogPost_route'))
                     <div class="form-group">

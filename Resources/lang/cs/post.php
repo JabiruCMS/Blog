@@ -8,6 +8,7 @@ return [
     ],
     'button' => [
         'create post' => 'Vytvořit novinku',
+        'copy post' => 'Kopírovat novinku',
     ],
     'table' => [
         'title' => 'Titulek',
@@ -28,11 +29,15 @@ return [
         'og_title' => 'OpenGraph titulek',
         'og_description' => 'OpenGraph popis',
         'post date' => 'Datum publikování',
+        'order' => 'Pořadí v kategorii',
+        'order placeholder' => 'podle data',
+        'social image' => 'Obrázek pro sociální sítě',
         'preview post' => 'Prohlédnout novinku',
     ],
     'navigation' => [
         'back to index' => 'Zpět na seznam novinek'
     ],
+    'copy title' => ':title (kopie)',
     'latest posts' => 'Poslední novinky',
     'list resource' => 'Seznam novinek',
     'create resource' => 'Vytvořit novinku',

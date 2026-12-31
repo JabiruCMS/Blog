@@ -54,6 +54,9 @@
                                     <a href="{{ route('admin.blog.post.edit', [$post->id]) }}">
                                         {{ $post->title }}
                                     </a>
+                                    @if ($post->order > 0)
+                                        <small class="text-muted" title="{{ trans('blog::post.form.order') }}">({{ $post->order }})</small>
+                                    @endif
                                 </td>
                                 <td>
                                     <a href="{{ route('admin.blog.post.edit', [$post->id]) }}">
@@ -68,6 +71,8 @@
                                 <td>
                                     <div class="btn-group">
                                         <a href="{{ route('admin.blog.post.edit', [$post->id]) }}" class="btn btn-default btn-flat"><i class="fa fa-pencil"></i></a>
+                                        {{-- its form stands after the group, so the buttons stay one group --}}
+                                        <button type="submit" form="copy-post-{{ $post->id }}" class="btn btn-default btn-flat" title="{{ trans('blog::post.button.copy post') }}"><i class="fa fa-copy"></i></button>
 
                                         @if (config('asgard.bocian.blocks.blocks-by-entity.' . \Modules\Blog\Entities\Post::class))
                                             <a href="{{ route('admin.bocian.blocks.edit', [$post->id, get_class($post)]) }}" class="btn btn-primary btn-flat">
@@ -78,6 +83,7 @@
 
                                         <button class="btn btn-danger btn-flat" data-toggle="modal" data-target="#modal-delete-confirmation" data-action-target="{{ route('admin.blog.post.destroy', [$post->id]) }}"><i class="fa fa-trash"></i></button>
                                     </div>
+                                    {!! Form::open(['route' => ['admin.blog.post.copy', $post->id], 'method' => 'post', 'id' => "copy-post-{$post->id}"]) !!}{!! Form::close() !!}
                                 </td>
                             </tr>
                         <?php endforeach; ?>

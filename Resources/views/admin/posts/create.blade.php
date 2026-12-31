@@ -69,7 +69,14 @@
                     {!! Form::text("post_date", old("post_date", $oldPostDate), ['class' => 'form-control datepicker', 'placeholder' => trans('blog::post.form.post_date')]) !!}
                     {!! $errors->first("post_date", '<span class="help-block">:message</span>') !!}
                 </div>
+                <div class='form-group{{ $errors->has("order") ? ' has-error' : '' }}'>
+                    {!! Form::label("order", trans('blog::post.form.order')) !!}
+                    {!! Form::number("order", old("order", null), ['class' => 'form-control', 'min' => 0, 'placeholder' => trans('blog::post.form.order placeholder')]) !!}
+                    {!! $errors->first("order", '<span class="help-block">:message</span>') !!}
+                </div>
+
                 @mediaSingle('thumbnail')
+                @mediaSingle('social', null, null, trans('blog::post.form.social image'))
             </div>
         </div>
     </div>

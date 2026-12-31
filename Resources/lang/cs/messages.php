@@ -5,6 +5,7 @@ return [
     'post created' => 'Novinka vytvořena.',
     'post not found' => 'Novinka nenalezena.',
     'post updated' => 'Novinka upravena.',
+    'post copied' => 'Toto je kopie novinky, uložená jako návrh.',
     'post deleted' => 'Novinka smazána.',
 
     'title is required' => 'Titulek je povinné pole',

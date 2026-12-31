@@ -12,8 +12,8 @@ class Category extends Model implements TaggableInterface
 {
     use Translatable, NamespacedEntity, TaggableTrait;
 
-    public $translatedAttributes = ['name', 'slug'];
-    protected $fillable = ['name', 'slug'];
+    public $translatedAttributes = ['name', 'slug', 'description'];
+    protected $fillable = ['name', 'slug', 'description'];
     protected $table = 'blog__categories';
 
     // Categories share the posts' tag namespace: one set of tags can be put on both posts and categories

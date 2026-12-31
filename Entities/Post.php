@@ -24,6 +24,7 @@ use Modules\Tag\Traits\TaggableTrait;
  * @property string $slug
  * @property string $content
  * @property Carbon $post_date
+ * @property int $order position among the posts of its category; 0 = not set
  * @property string $meta_title
  * @property string $meta_description
  * @property string $meta_keywords
@@ -37,12 +38,13 @@ class Post extends Model implements TaggableInterface
     use Translatable, MediaRelation, MediaHelper, PresentableTrait, NamespacedEntity, TaggableTrait;
 
     public $translatedAttributes = ['title', 'intro', 'slug', 'content', 'meta_title', 'meta_description', 'meta_keywords', 'og_title', 'og_description',];
-    protected $fillable = ['id', 'category_id', 'status', 'title', 'intro', 'slug', 'content', 'post_date', 'meta_title', 'meta_description', 'meta_keywords', 'og_title', 'og_description',];
+    protected $fillable = ['id', 'category_id', 'status', 'order', 'title', 'intro', 'slug', 'content', 'post_date', 'meta_title', 'meta_description', 'meta_keywords', 'og_title', 'og_description',];
 
     protected $table = 'blog__posts';
     protected $presenter = PostPresenter::class;
     protected $casts = [
         'status' => 'int',
+        'order' => 'int',
         'post_date' => 'datetime',
     ];
     protected static $entityNamespace = 'asgardcms/post';
@@ -65,6 +67,28 @@ class Post extends Model implements TaggableInterface
         }
 
         return $thumbnail;
+    }
+
+    /**
+     * An empty field of the form means "not set"
+     */
+    public function setOrderAttribute($value): void
+    {
+        $this->attributes['order'] = max(0, (int) $value);
+    }
+
+    /**
+     * Posts with an order first, by that order; the others after them, newest first
+     */
+    public function scopeOrdered(Builder $query): Builder
+    {
+        $order = $query->getQuery()->getGrammar()->wrap($this->qualifyColumn('order'));
+
+        return $query
+            ->orderByRaw("CASE WHEN {$order} = 0 THEN 1 ELSE 0 END")
+            ->orderBy($this->qualifyColumn('order'))
+            ->orderBy($this->qualifyColumn('post_date'), 'DESC')
+            ->orderBy($this->qualifyColumn('id'), 'DESC');
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace Modules\Blog\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use Modules\Blog\Console\ConvertOldTags;
 use Modules\Blog\Entities\Post;
 use Modules\Blog\Events\Handlers\RegisterBlogSidebar;
 use Modules\Core\Events\BuildingSidebar;
@@ -29,6 +30,7 @@ class BlogServiceProvider extends ServiceProvider
     public function register()
     {
         $this->registerBindings();
+        $this->commands([ConvertOldTags::class]);
 
         $this->app['events']->listen(
             BuildingSidebar::class,

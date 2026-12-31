@@ -2,46 +2,27 @@
 
 namespace Modules\Blog\Http\Controllers\Admin;
 
+use Illuminate\Http\RedirectResponse;
 use Modules\Blog\Entities\Post;
 use Modules\Blog\Entities\Status;
 use Modules\Blog\Http\Requests\CreatePostRequest;
 use Modules\Blog\Http\Requests\UpdatePostRequest;
 use Modules\Blog\Repositories\CategoryRepository;
 use Modules\Blog\Repositories\PostRepository;
+use Modules\Blog\Services\PostCopier;
 use Modules\Core\Http\Controllers\Admin\AdminBaseController;
 use Modules\Media\Repositories\FileRepository;
 
 class PostController extends AdminBaseController
 {
-    /**
-     * @var PostRepository
-     */
-    private $post;
-    /**
-     * @var CategoryRepository
-     */
-    private $category;
-    /**
-     * @var FileRepository
-     */
-    private $file;
-    /**
-     * @var Status
-     */
-    private $status;
-
     public function __construct(
-        PostRepository $post,
-        CategoryRepository $category,
-        FileRepository $file,
-        Status $status
+        private readonly PostRepository $post,
+        private readonly CategoryRepository $category,
+        private readonly FileRepository $file,
+        private readonly Status $status,
+        private readonly PostCopier $postCopier,
     ) {
         parent::__construct();
-
-        $this->post = $post;
-        $this->category = $category;
-        $this->file = $file;
-        $this->status = $status;
     }
 
     /**
@@ -99,6 +80,17 @@ class PostController extends AdminBaseController
         $this->assetPipeline->requireJs('ckeditor.js');
 
         return view('blog::admin.posts.edit', compact('post', 'categories', 'thumbnail', 'statuses', 'galleryFiles'));
+    }
+
+    /**
+     * Make a draft copy of the post and open it
+     */
+    public function copy(Post $post): RedirectResponse
+    {
+        $copy = $this->postCopier->copy($post);
+
+        return redirect()->route('admin.blog.post.edit', [$copy->id])
+            ->withSuccess(trans('blog::messages.post copied'));
     }
 
     /**

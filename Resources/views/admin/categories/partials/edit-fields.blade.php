@@ -11,4 +11,10 @@
            {!! Form::text("{$lang}[slug]", old("{$lang}[slug]", $old), ['class' => 'form-control slug', 'data-slug' => 'target', 'placeholder' => trans('blog::category.form.slug')]) !!}
            {!! $errors->first("{$lang}.slug", '<span class="help-block">:message</span>') !!}
        </div>
+    <div class='form-group{{ $errors->has("{$lang}.description") ? ' has-error' : '' }}'>
+        {!! Form::label("{$lang}[description]", trans('blog::category.form.description')) !!}
+        <?php $old = $category->hasTranslation($locale) ? $category->translate($lang)->description : '' ?>
+        {!! Form::textarea("{$lang}[description]", old("{$lang}[description]", $old), ['class' => 'form-control', 'rows' => 4]) !!}
+        {!! $errors->first("{$lang}.description", '<span class="help-block">:message</span>') !!}
+    </div>
 </div>
