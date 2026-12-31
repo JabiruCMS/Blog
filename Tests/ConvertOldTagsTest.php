@@ -37,6 +37,9 @@ class ConvertOldTagsTest extends TestCase
 
     protected function tearDown(): void
     {
+        // the links first and straight in the table: the Tag module removes a post's tags by their slug in the
+        // current language, which a tag from another language does not have
+        DB::table('tag__tagged')->whereIn('taggable_id', $this->postIds)->where('taggable_type', Post::class)->delete();
         foreach ($this->postIds as $id) {
             if ($post = $this->posts->find($id)) {
                 $this->posts->destroy($post);
@@ -85,6 +88,20 @@ class ConvertOldTagsTest extends TestCase
         );
         $this->assertSame([$redTag->id], $this->posts->find($second->id)->tags->modelKeys());
         $this->assertSame(3, DB::table('tag__tagged')->whereIn('taggable_id', $this->postIds)->where('taggable_type', Post::class)->count());
+    }
+
+    public function test_the_migration_converts_them_without_a_command(): void
+    {
+        $post = $this->makePost('Tagged by the migration');
+        $green = $this->oldTag(['cs' => ['Zelená', 'old-tag-test-zelena']]);
+        DB::table('blog__post_tag')->insert(['post_id' => $post->id, 'tag_id' => $green]);
+
+        $migration = require base_path('Modules/Blog/Database/Migrations/2026_12_30_000200_convert_tags_of_the_older_blog_module.php');
+        $migration->up();
+
+        $tags = $this->posts->find($post->id)->tags;
+        $this->assertCount(1, $tags);
+        $this->assertSame('Zelená', $tags->first()->translate('cs')->name);
     }
 
     private function makePost(string $title): Post

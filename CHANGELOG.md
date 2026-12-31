@@ -1,5 +1,8 @@
 # Blog Module
 
+## v13.1.1 (unreleased)
+ * the tags of the older asgardcms/blog-module are converted by a migration; a site that switches needs no command
+
 ## v13.1 (2026-12-30)
  * [FEATURE] posts have an order within their category. Drag&drop support for ordering.
  * [FEATURE] categories have a description

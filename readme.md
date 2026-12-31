@@ -24,12 +24,18 @@ A category has a name, a slug and a **description** in each language.
 The older module shares this one's tables, class names and addresses, so posts, categories, media and content blocks
 stay where they are. To switch a site:
 
-1. Require `jabirucms/blog-module` instead of `asgardcms/blog-module`.
-2. `php artisan module:migrate Blog`. The migrations skip the columns the old module already made (`order`, the
-   category `description`) and drop the per-post `locale` column, which this module does not use: a post is
-   translated, it does not belong to one language.
-3. `php artisan blog:convert-tags`. The old module kept its own tags in `blog__tags`; this copies them, in every
-   language, and their posts into the Tag module. It can be run again and leaves the old tables in place.
+1. Require `jabirucms/blog-module` instead of `asgardcms/blog-module`, and in the same change give the removed
+   package a path of its own in the project's `composer.json`:
+   `"extra": {"installer-paths": {"Modules/Blog-removed/": ["asgardcms/blog-module"]}}`.
+   Both packages live in `Modules/Blog`. Without that line Composer removes the old one and installs the new one
+   into the same folder at the same time, and the folder ends up missing, also on the server during deploy.
+   The line can go again with the next release.
+2. `php artisan module:migrate Blog` (a deploy does it). The migrations skip the columns the old module already
+   made (`order`, the category `description`), drop the per-post `locale` column, which this module does not use
+   (a post is translated, it does not belong to one language), and copy the old module's tags from `blog__tags`,
+   in every language, with their posts into the Tag module. The old tables stay in place.
+3. `php artisan blog:convert-tags` copies the tags again by hand, should that ever be needed. It leaves alone what
+   is already there.
 4. In the site's own code:
    * `Modules\Blog\Repositories\Eloquent\EloquentPostRepository` is gone: extend or inject
      `Modules\Blog\Repositories\PostRepository`.
